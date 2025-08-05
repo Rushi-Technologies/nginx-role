@@ -1,0 +1,11 @@
+---
+# handlers file for nginx
+- name: ReStarted Nginx Service
+  service:
+    name: nginx
+    state: restarted
+- name: Wait for nginx
+  wait_for:
+    port: 80
+    delay: 5
+    timeout: 30
